@@ -1,0 +1,116 @@
+/* =================================================================== */
+/* DOCHI.CO - PAGE-SPECIFIC STYLES FOR INDEX (index.css)             */
+/* =================================================================== */
+
+/* Kartu Statistik di bagian atas halaman */
+.dashboard-card {
+    background: var(--secondary-dark);
+    border: 1px solid var(--border-primary);
+    border-radius: 20px;
+    box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+}
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-card), var(--shadow-intense), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border-color: var(--accent-cyan);
+}
+
+.stat-icon {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+.stat-icon.videos {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.2), rgba(0, 212, 255, 0.1));
+    color: var(--accent-cyan);
+}
+.stat-icon.views {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 255, 136, 0.1));
+    color: var(--accent-green);
+}
+.stat-icon.earnings {
+    background: linear-gradient(135deg, rgba(255, 107, 53, 0.2), rgba(255, 107, 53, 0.1));
+    color: var(--accent-orange);
+}
+.stat-icon.balance {
+    background: linear-gradient(135deg, rgba(147, 51, 234, 0.2), rgba(147, 51, 234, 0.1));
+    color: #9333ea;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Kontainer untuk Chart.js */
+.chart-container {
+    background: var(--secondary-dark);
+    border: 1px solid var(--border-primary);
+    border-radius: 20px;
+    padding: 1.5rem;
+    position: relative;
+}
+
+/* Daftar "Top Videos" */
+.video-item {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-primary);
+    transition: all 0.3s ease;
+}
+.video-item:hover {
+    background: rgba(0, 212, 255, 0.05);
+    transform: translateX(5px);
+}
+.video-item:last-child {
+    border-bottom: none;
+}
+
+/* Tombol Aksi Cepat (Upload, Invite, Withdraw) */
+.quick-action {
+    background: var(--secondary-dark);
+    border: 1px solid var(--border-primary);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: var(--text-primary);
+    position: relative;
+    overflow: hidden;
+}
+.quick-action:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-intense);
+    border-color: var(--accent-cyan);
+    color: var(--text-primary);
+}
+.quick-action i {
+    font-size: 3rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 1rem;
+}
+.quick-action h3 {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+.quick-action p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}

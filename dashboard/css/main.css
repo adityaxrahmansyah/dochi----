@@ -1,0 +1,607 @@
+/* =================================================================== */
+/* DOCHI.CO - MAIN DASHBOARD STYLESHEET (main.css)                     */
+/* =================================================================== */
+/* This file contains universal styles for layout, components, forms,  */
+/* and modals used across the entire dashboard.                        */
+/* =================================================================== */
+
+
+/* ---------------------------------- */
+/* :root - Variabel Global & Palet Warna
+/* ---------------------------------- */
+:root {
+    --primary-dark: #0a0a0a;
+    --secondary-dark: #1a1a1a;
+    --form-bg: rgba(10, 10, 10, 0.8);
+    --form-bg-focus: rgba(10, 10, 10, 0.95);
+    
+    --accent-cyan: #00d4ff;
+    --accent-green: #00ff88;
+    --accent-orange: #ff6b35;
+    --accent-gold: #ffcc00;
+
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+
+    --border-primary: rgba(0, 212, 255, 0.2);
+    --border-secondary: rgba(0, 212, 255, 0.3);
+    --border-focus: var(--accent-green);
+    
+    --gradient-primary: linear-gradient(135deg, #33f98f 0%, #00ff88 50%, #19e767 100%);
+    --gradient-danger: linear-gradient(135deg, #ff6b35 0%, #ff4757 100%);
+
+    --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.2);
+    --shadow-intense: 0 0 40px rgba(0, 212, 255, 0.4);
+    --shadow-card: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+
+/* ---------------------------------- */
+/* Pengaturan Dasar & Latar
+/* ---------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--primary-dark);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Latar Belakang Animasi (jika digunakan) */
+.tech-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+        var(--primary-dark);
+}
+
+/* Kustomisasi Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--form-bg);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--border-secondary);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-cyan);
+}
+
+
+/* ---------------------------------- */
+/* Tata Letak Utama (Header, Sidebar, Konten)
+/* ---------------------------------- */
+.dashboard-header {
+    background: rgba(10, 10, 10, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-primary);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    height: 64px;
+}
+
+.brand-logo {
+    font-weight: 900;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: filter 0.3s ease;
+}
+.brand-logo:hover {
+    filter: brightness(1.2);
+}
+
+.dashboard-sidebar {
+    background: var(--secondary-dark);
+    border-right: 1px solid var(--border-primary);
+    position: fixed;
+    top: 64px;
+    left: 0;
+    width: 260px;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+    z-index: 40;
+    transition: transform 0.3s ease;
+}
+
+.sidebar-link {
+    position: relative;
+    padding: 12px 20px;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin: 4px 8px;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+.sidebar-link i {
+    margin-right: 12px;
+    font-size: 1.1rem;
+    width: 24px;
+    text-align: center;
+}
+.sidebar-link:hover {
+    background: rgba(0, 212, 255, 0.1);
+    color: var(--accent-cyan);
+    transform: translateX(5px);
+}
+.sidebar-link.active {
+    background: var(--gradient-primary);
+    color: #000;
+    font-weight: 700;
+}
+.sidebar-link.active i {
+    color: #000;
+}
+
+.main-content {
+    flex: 1; /* <-- TAMBAHKAN BARIS INI */
+    margin-left: 260px;
+    padding-top: 64px;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+}
+
+.content-wrapper {
+    padding: 2rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.user-avatar {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+
+/* ---------------------------------- */
+/* Komponen Universal (Tombol, Kartu)
+/* ---------------------------------- */
+.universal-card {
+    background: linear-gradient(135deg, rgba(26, 26, 26, 0.95), rgba(10, 10, 10, 0.95));
+    border: 1px solid var(--border-primary);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+}
+
+.primary-button {
+    background: var(--gradient-primary);
+    color: #000;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+}
+.primary-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 255, 136, 0.4);
+}
+.primary-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #4a4a4a;
+    color: #a0a0a0;
+    box-shadow: none;
+    transform: none;
+}
+
+.action-button {
+    padding: 0.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    border: 1px solid;
+    cursor: pointer;
+    text-decoration: none;
+}
+.action-play { background: rgba(0, 212, 255, 0.1); color: var(--accent-cyan); border-color: rgba(0, 212, 255, 0.3); }
+.action-copy { background: rgba(0, 255, 136, 0.1); color: var(--accent-green); border-color: rgba(0, 255, 136, 0.3); }
+.action-edit { background: rgba(255, 204, 0, 0.1); color: var(--accent-gold); border-color: rgba(255, 204, 0, 0.3); }
+.action-delete { background: rgba(255, 107, 53, 0.1); color: var(--accent-orange); border-color: rgba(255, 107, 53, 0.3); }
+.action-playlist { background: rgba(168, 85, 247, 0.1); color: #c084fc; border-color: rgba(168, 85, 247, 0.3); }
+
+
+/* =================================================================== */
+/* Komponen Grid Statistik Universal                                   */
+/* =================================================================== */
+
+.stats-grid {
+    display: grid;
+    /* Membuat 3 kolom di layar besar, dan otomatis menyesuaikan di layar kecil */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem; /* Jarak antar kartu */
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--secondary-dark);
+    border: 1px solid var(--border-primary);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex; /* Mengatur ikon dan teks berdampingan */
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+    border-color: var(--accent-cyan);
+}
+
+.stat-icon {
+    flex-shrink: 0; /* Mencegah ikon menyusut */
+    width: 48px;
+    height: 48px;
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--accent-cyan);
+}
+
+.stat-value {
+    font-size: 1.75rem; /* Sedikit disesuaikan agar lebih proporsional */
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+
+/* ---------------------------------- */
+/* Gaya Formulir Universal
+/* ---------------------------------- */
+.form-group { margin-bottom: 1.5rem; }
+.form-label {
+    display: block;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+}
+.form-label i { margin-right: 8px; color: var(--accent-cyan); }
+
+.form-input, .form-textarea, .form-select {
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+    background: var(--form-bg);
+    border: 1px solid var(--border-secondary);
+    border-radius: 12px;
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.3);
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+    outline: none;
+    background: var(--form-bg-focus);
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(0, 255, 136, 0.2), inset 0 1px 3px rgba(0,0,0,0.5);
+}
+.form-textarea { min-height: 120px; resize: vertical; }
+
+.form-select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3e%3cpath d='M7 7l3-3 3 3m0 6l-3 3-3-3' stroke='%23a0a0a0' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.2rem;
+}
+
+.char-counter {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: right;
+    margin-top: 0.25rem;
+}
+
+/* Radio Button Kustom */
+.radio-group { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.radio-item { display: flex; align-items: center; cursor: pointer; color: var(--text-secondary); font-weight: 500; }
+.radio-input {
+    appearance: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid var(--border-secondary);
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    position: relative;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.radio-input:checked { border-color: var(--accent-green); }
+.radio-input:checked::before {
+    content: '';
+    width: 0.75rem;
+    height: 0.75rem;
+    background-color: var(--accent-green);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.radio-item .radio-label { transition: color 0.2s ease; }
+.radio-input:checked + .radio-label { color: var(--text-primary); }
+
+
+/* ---------------------------------- */
+/* Komponen Modal
+/* ---------------------------------- */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.modal.open { opacity: 1; visibility: visible; }
+
+.modal-content {
+    background: var(--secondary-dark);
+    border: 1px solid var(--border-secondary);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 90%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-card);
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+}
+.modal.open .modal-content { transform: scale(1); }
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-primary);
+    margin-bottom: 1.5rem;
+}
+.modal-title { font-size: 1.75rem; font-weight: 700; color: var(--accent-cyan); }
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+.modal-close:hover { color: var(--accent-orange); transform: rotate(90deg); }
+
+.modal-save-btn {
+    background: var(--gradient-primary);
+    color: #000;
+    font-weight: 700;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+.modal-save-btn:hover:not(:disabled) {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 255, 136, 0.5);
+}
+.modal-save-btn:disabled {
+    opacity: 0.5; cursor: not-allowed; background: #4a4a4a !important;
+    color: #a0a0a0 !important; box-shadow: none !important; transform: none !important;
+}
+
+
+/* ---------------------------------- */
+/* Tema Kustom SweetAlert2
+/* ---------------------------------- */
+.swal2-popup {
+    background: var(--secondary-dark) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-secondary) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 0 40px rgba(0, 212, 255, 0.4) !important;
+}
+.swal2-title { color: var(--text-primary) !important; }
+.swal2-html-container, .swal2-content { color: var(--text-secondary) !important; }
+.swal2-styled.swal2-confirm {
+    background: var(--gradient-primary) !important;
+    color: #000 !important;
+    border: none !important;
+    font-weight: 600 !important;
+    padding: 0.75em 1.5em !important;
+    border-radius: 0.75em !important;
+}
+.swal2-styled.swal2-confirm.delete-confirm-btn {
+    background: var(--gradient-danger) !important;
+    color: #fff !important;
+}
+.swal2-styled.swal2-cancel {
+    background: #2a2a2a !important;
+    border: 1px solid #3a3a3a !important;
+}
+.swal2-icon.swal2-success .swal2-success-ring { border-color: rgba(0, 255, 136, 0.5) !important; }
+.swal2-icon.swal2-success [class^='swal2-success-line'] { background-color: var(--accent-green) !important; }
+.swal2-icon.swal2-error { border-color: rgba(255, 107, 53, 0.5) !important; color: var(--accent-orange) !important; }
+.swal2-icon.swal2-error [class^='swal2-x-mark-line'] { background-color: var(--accent-orange) !important; }
+
+
+/* ---------------------------------- */
+/* Responsif (Mobile)
+/* ---------------------------------- */
+.mobile-menu-btn {
+    background: rgba(0, 212, 255, 0.1);
+    border: 1px solid var(--border-secondary);
+    border-radius: 8px;
+    padding: 0.5rem;
+    color: var(--accent-cyan);
+    display: none; /* Hanya tampil di mobile */
+}
+
+@media (max-width: 768px) {
+    .dashboard-sidebar {
+        transform: translateX(-100%);
+        z-index: 60;
+        height: 100vh;
+        top: 0;
+    }
+    .dashboard-sidebar.open {
+        transform: translateX(0);
+    }
+    .main-content {
+        margin-left: 0;
+    }
+    .content-wrapper {
+        padding: 1rem;
+    }
+    .mobile-menu-btn {
+        display: block;
+    }
+    .user-welcome-text {
+        display: none;
+    }
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 55;
+}
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* =================================================================== */
+/* Komponen Grid Statistik Universal (Untuk Withdraw, Affiliate, dll.) */
+/* =================================================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem; /* Jarak antar kartu */
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--secondary-dark);
+    border: 1px solid var(--border-primary);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+    border-color: var(--accent-cyan);
+}
+
+.stat-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--accent-cyan);
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}

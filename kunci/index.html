@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Obfuscator/Deobfuscator (PHP)</title>
+    <meta name="robots" content="noindex, nofollow">
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 20px auto;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            height: 180px;
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        .controls {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+        #btnObfuscateSFC {
+            background-color: #5cb85c;
+            color: white;
+        }
+        #btnObfuscateSFC:hover {
+            background-color: #4cae4c;
+        }
+        #btnObfuscateB64 {
+            background-color: #337ab7;
+            color: white;
+        }
+        #btnObfuscateB64:hover {
+            background-color: #286090;
+        }
+        #btnDeobfuscate {
+            background-color: #f0ad4e;
+            color: white;
+        }
+        #btnDeobfuscate:hover {
+            background-color: #eea236;
+        }
+        .error {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .info {
+            font-size: 0.9em;
+            color: #555;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>JS Obfuscator/Deobfuscator Sederhana (PHP Backend)</h2>
+
+        <label for="inputJs">Kode JavaScript Input:</label>
+        <textarea id="inputJs" placeholder="Masukkan kode JavaScript di sini..."></textarea>
+
+        <div class="controls">
+            <button id="btnObfuscateSFC" onclick="processJs('obfuscate_sfc')">Obfuscate (String.fromCharCode)</button>
+            <button id="btnObfuscateB64" onclick="processJs('obfuscate_b64')">Obfuscate (Base64/atob)</button>
+            <button id="btnDeobfuscate" onclick="processJs('deobfuscate')">De-obfuscate</button>
+        </div>
+
+        <label for="outputJs">Kode JavaScript Output:</label>
+        <textarea id="outputJs" placeholder="Hasil akan muncul di sini..." readonly></textarea>
+        <p id="errorMessage" class="error"></p>
+        <p class="info">
+            Catatan: Deobfuscator ini hanya bekerja untuk pola spesifik yang dihasilkan oleh alat ini.
+            Ini adalah alat edukasi sederhana.
+        </p>
+    </div>
+
+    <script>
+        async function processJs(actionType) {
+            const inputCode = document.getElementById('inputJs').value;
+            const outputJsTextarea = document.getElementById('outputJs');
+            const errorMessageElement = document.getElementById('errorMessage');
+            
+            outputJsTextarea.value = ''; // Kosongkan output sebelumnya
+            errorMessageElement.textContent = ''; // Kosongkan pesan error sebelumnya
+
+            if (!inputCode.trim()) {
+                errorMessageElement.textContent = 'Input kode tidak boleh kosong.';
+                return;
+            }
+
+            // Nama file PHP backend Anda
+            const phpApiUrl = `api.php?action=${actionType}`;
+
+            try {
+                const response = await fetch(phpApiUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'text/plain', // Mengirim kode sebagai teks biasa
+                    },
+                    body: inputCode
+                });
+
+                const resultText = await response.text();
+
+                if (!response.ok) {
+                    // Jika server mengembalikan status error (4xx atau 5xx)
+                    errorMessageElement.textContent = `Error dari server: ${response.status} - ${resultText}`;
+                } else {
+                    outputJsTextarea.value = resultText;
+                }
+
+            } catch (error) {
+                console.error('Error pada frontend:', error);
+                errorMessageElement.textContent = 'Gagal terhubung ke server atau terjadi error: ' + error.message;
+                outputJsTextarea.value = '// Terjadi error saat menghubungi backend.';
+            }
+        }
+    </script>
+</body>
+</html>

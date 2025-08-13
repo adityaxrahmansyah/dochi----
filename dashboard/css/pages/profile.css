@@ -1,0 +1,110 @@
+/* =================================================================== */
+/* DOCHI.CO - PAGE-SPECIFIC STYLES FOR PROFILE (profile.css)           */
+/* =================================================================== */
+
+/* Kartu utama untuk setiap bagian profil */
+.profile-card {
+    background: var(--secondary-dark);
+    border: 1px solid var(--border-primary);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(20px);
+}
+
+/* Header Profil (Avatar & Nama) */
+.profile-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-primary);
+}
+.profile-avatar {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000;
+    font-weight: 900;
+    font-size: 2rem;
+    margin-right: 1.5rem;
+    box-shadow: var(--shadow-glow);
+    flex-shrink: 0;
+}
+.profile-info h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+.profile-info p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Kartu Statistik Personal */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+}
+.stat-card {
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid var(--border-primary);
+    border-radius: 16px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+    border-color: var(--accent-cyan);
+}
+.stat-icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Tombol Form dengan varian bahaya (danger) */
+.form-button.danger {
+    background: var(--gradient-danger);
+    color: #fff;
+}
+.form-button.danger:hover:not(:disabled) {
+    box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+}
+
+/* Penyesuaian Responsif untuk Header Profil */
+@media (max-width: 768px) {
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .profile-avatar {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}

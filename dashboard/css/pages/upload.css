@@ -1,0 +1,81 @@
+/* =================================================================== */
+/* DOCHI.CO - PAGE-SPECIFIC STYLES FOR UPLOAD (upload.css)             */
+/* =================================================================== */
+
+/* Area Dropzone untuk unggah file */
+.dropzone-container {
+    border: 2.5px dashed var(--border-secondary);
+    border-radius: 16px;
+    background: rgba(10, 10, 10, 0.5);
+    padding: 2.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+}
+.dropzone-container:hover {
+    border-color: var(--accent-cyan);
+    background: rgba(10, 10, 10, 0.6);
+}
+.dropzone-container.dragover {
+    border-color: var(--accent-green);
+    background: rgba(0, 255, 136, 0.05);
+    transform: scale(1.01);
+    box-shadow: var(--shadow-glow);
+}
+
+.dropzone-icon {
+    font-size: 3.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.75rem;
+}
+.dropzone-text {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    display: block;
+}
+.dropzone-subtext {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Progress Bar untuk proses unggah */
+#upload-progress-container {
+    display: none; /* Muncul via JS */
+    margin-top: 1.5rem;
+    background-color: var(--form-bg);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-secondary);
+}
+#progress-bar-wrap {
+    background-color: rgba(0, 212, 255, 0.1);
+    border-radius: 10px;
+    height: 15px;
+    overflow: hidden;
+}
+#upload-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: 10px;
+    transition: width 0.3s ease-in-out;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+#progress-text {
+    margin-top: 0.75rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+}

@@ -1,0 +1,198 @@
+[2025-08-05 11:17:43] --- Starting video cleanup script (Batch Process) ---
+[2025-08-05 11:17:43] Script path: /www/wwwroot/videohosting/dochi.co/batch_video_cleanup.php
+[2025-08-05 11:17:43] Upload directory validated: /www/wwwroot/videohosting/dochi.co/uploads/
+[2025-08-05 11:17:43] Database connection successful.
+[2025-08-05 11:17:43] Query found approximately 24 videos older than 150 days based on updated_at.
+[2025-08-05 11:17:43] Processing chunk of 24 videos.
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/b1e9620a_0ce62c1b7ac1_a508bd90_1740658177499.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/b1e9620a.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/335553b0_e15a7f8eeb0a_1b7e3434_video_20241117_115635.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/335553b0.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/df3fe552_0ce62c1b7ac1_a508bd90_539702267akd.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/df3fe552.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/baf46804_0ce62c1b7ac1_a508bd90_1740767297155.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/baf46804.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/1eb51771_cf00ebd66750_b632b11b_1000027193.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/1eb51771.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/eaeee10f_053cfb2f608b_44707c1b_lv_7261059948375805185_20250221161630.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/eaeee10f.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/1aa6815d_0ce62c1b7ac1_a508bd90_msih_imut_tpi_bisa_squ1rt.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/1aa6815d.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/87ce34a0_1d3dc1c5e732_24f8525f_20250127_170350.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/87ce34a0.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/8977e576_f2aa0a1054f4_7f47c762_VID20250226001053.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/8977e576.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/dbbc68f7_1b68cd76b9b8_f122216a_4DUMOV4u1.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/dbbc68f7.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/ed7a9d88_4c1d55258325_d525f541_VID_20241222_230906_747.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/ed7a9d88.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/895739a1_4516f67f62f0_c8bb1940_screen-20250224-184342.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/895739a1.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/4a0dba2c_0ce62c1b7ac1_a508bd90_VID-20250224-WA0040.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/4a0dba2c.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/9aba0084_0ce62c1b7ac1_a508bd90_VID-20250224-WA0058.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/9aba0084.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/a41a5946_84e0a9bf32d3_e82ac9d7_VID-20250218-WA0097.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/a41a5946.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/16ce8c37_930525269caa_3a5de713_1000002702.mp4
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/7e146bd9_c916a8de783a_498e34b8_1000033924.mp4
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/f87add9f_8a3bdb4f58d3_ba787cb5_1000845184.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/f87add9f.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/4ad74a71_98648ba8344a_1e7e1e28_a7049cc5dfbf454a1f492363a915aacb.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/4ad74a71.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/8499749a_0ce62c1b7ac1_a508bd90_Adulting_-_Cervix_Display_and_Speculum_Play_-_Pornhub_com_1.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/8499749a.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/49b89428_0c47256f018e_2800db33_1000017296.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/49b89428.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/546c9db2_aaddc3d6c580_26a752e8_cewe_aktif.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/546c9db2.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/a6f2cf1f_ca2de732785f_06fa2f1c_6uzmrSrk1.mp4
+[2025-08-05 11:17:43]   - Deleted poster file: /www/wwwroot/videohosting/dochi.co/uploads/a6f2cf1f.webp
+[2025-08-05 11:17:43]   - Deleted video file: /www/wwwroot/videohosting/dochi.co/uploads/baef7f37_71d682768f0b_ff79050d_VID-20250221-WA0042.mp4
+[2025-08-05 11:17:43]   - Deleted 24 records from database (batch).
+[2025-08-05 11:17:43] Chunk committed.
+[2025-08-05 11:17:43] No more video chunks found for deletion criteria.
+[2025-08-05 11:17:43] Batch cleanup process completed.
+[2025-08-05 11:17:43] --- Video Cleanup Summary ---
+[2025-08-05 11:17:43] Days old criteria: 150 days
+[2025-08-05 11:17:43] Approximate total videos found meeting criteria: 24
+[2025-08-05 11:17:43] Total records successfully deleted from database: 24
+[2025-08-05 11:17:43] Total files (video/poster) successfully deleted: 45
+[2025-08-05 11:17:43] Total files (video/poster) failed to delete (due to permissions, not found, security): 0
+[2025-08-05 11:17:43] All database records processed were successfully deleted.
+[2025-08-05 11:17:43] --- Cleanup script finished ---
+[2025-08-05 11:18:09] --- Starting video cleanup script (Batch Process) ---
+[2025-08-05 11:18:09] Script path: /www/wwwroot/videohosting/dochi.co/batch_video_cleanup.php
+[2025-08-05 11:18:09] Upload directory validated: /www/wwwroot/videohosting/dochi.co/uploads/
+[2025-08-05 11:18:09] Database connection successful.
+[2025-08-05 11:18:09] Query found approximately 0 videos older than 150 days based on updated_at.
+[2025-08-05 11:18:09] No more video chunks found for deletion criteria.
+[2025-08-05 11:18:09] Batch cleanup process completed.
+[2025-08-05 11:18:09] --- Video Cleanup Summary ---
+[2025-08-05 11:18:09] Days old criteria: 150 days
+[2025-08-05 11:18:09] Approximate total videos found meeting criteria: 0
+[2025-08-05 11:18:09] Total records successfully deleted from database: 0
+[2025-08-05 11:18:09] Total files (video/poster) successfully deleted: 0
+[2025-08-05 11:18:09] Total files (video/poster) failed to delete (due to permissions, not found, security): 0
+[2025-08-05 11:18:09] All database records processed were successfully deleted.
+[2025-08-05 11:18:09] --- Cleanup script finished ---
+[2025-08-06 05:30:01] --- Starting video cleanup script (Batch Process) ---
+[2025-08-06 05:30:01] Script path: /www/wwwroot/videohosting/dochi.co/batch_video_cleanup.php
+[2025-08-06 05:30:01] Upload directory validated: /www/wwwroot/videohosting/dochi.co/uploads/
+[2025-08-06 05:30:01] Database connection successful.
+[2025-08-06 05:30:01] Query found approximately 0 videos older than 150 days based on updated_at.
+[2025-08-06 05:30:01] No more video chunks found for deletion criteria.
+[2025-08-06 05:30:01] Batch cleanup process completed.
+[2025-08-06 05:30:01] --- Video Cleanup Summary ---
+[2025-08-06 05:30:01] Days old criteria: 150 days
+[2025-08-06 05:30:01] Approximate total videos found meeting criteria: 0
+[2025-08-06 05:30:01] Total records successfully deleted from database: 0
+[2025-08-06 05:30:01] Total files (video/poster) successfully deleted: 0
+[2025-08-06 05:30:01] Total files (video/poster) failed to delete (due to permissions, not found, security): 0
+[2025-08-06 05:30:01] All database records processed were successfully deleted.
+[2025-08-06 05:30:01] --- Cleanup script finished ---
+[2025-08-07 05:30:01] --- Starting video cleanup script (Batch Process) ---
+[2025-08-07 05:30:01] Script path: /www/wwwroot/videohosting/dochi.co/batch_video_cleanup.php
+[2025-08-07 05:30:01] Upload directory validated: /www/wwwroot/videohosting/dochi.co/uploads/
+[2025-08-07 05:30:01] Database connection successful.
+[2025-08-07 05:30:01] Query found approximately 0 videos older than 150 days based on updated_at.
+[2025-08-07 05:30:01] No more video chunks found for deletion criteria.
+[2025-08-07 05:30:01] Batch cleanup process completed.
+[2025-08-07 05:30:01] --- Video Cleanup Summary ---
+[2025-08-07 05:30:01] Days old criteria: 150 days
+[2025-08-07 05:30:01] Approximate total videos found meeting criteria: 0
+[2025-08-07 05:30:01] Total records successfully deleted from database: 0
+[2025-08-07 05:30:01] Total files (video/poster) successfully deleted: 0
+[2025-08-07 05:30:01] Total files (video/poster) failed to delete (due to permissions, not found, security): 0
+[2025-08-07 05:30:01] All database records processed were successfully deleted.
+[2025-08-07 05:30:01] --- Cleanup script finished ---
+[2025-08-08 05:30:01] --- Starting video cleanup script (Batch Process) ---
+[2025-08-08 05:30:01] Script path: /www/wwwroot/videohosting/dochi.co/batch_video_cleanup.php
+[2025-08-08 05:30:01] Upload directory validated: /www/wwwroot/videohosting/dochi.co/uploads/
+[2025-08-08 05:30:01] Database connection successful.
+[2025-08-08 05:30:01] Query found approximately 0 videos older than 150 days based on updated_at.
+[2025-08-08 05:30:01] No more video chunks found for deletion criteria.
+[2025-08-08 05:30:01] Batch cleanup process completed.
+[2025-08-08 05:30:01] --- Video Cleanup Summary ---
+[2025-08-08 05:30:01] Days old criteria: 150 days
+[2025-08-08 05:30:01] Approximate total videos found meeting criteria: 0
+[2025-08-08 05:30:01] Total records successfully deleted from database: 0
+[2025-08-08 05:30:01] Total files (video/poster) successfully deleted: 0
+[2025-08-08 05:30:01] Total files (video/poster) failed to delete (due to permissions, not found, security): 0
+[2025-08-08 05:30:01] All database records processed were successfully deleted.
+[2025-08-08 05:30:01] --- Cleanup script finished ---
+[2025-08-09 05:30:01] --- Starting video cleanup script (Batch Process) ---
+[2025-08-09 05:30:01] Script path: /www/wwwroot/videohosting/dochi.co/batch_video_cleanup.php
+[2025-08-09 05:30:01] Upload directory validated: /www/wwwroot/videohosting/dochi.co/uploads/
+[2025-08-09 05:30:01] Database connection successful.
+[2025-08-09 05:30:01] Query found approximately 0 videos older than 150 days based on updated_at.
+[2025-08-09 05:30:01] No more video chunks found for deletion criteria.
+[2025-08-09 05:30:01] Batch cleanup process completed.
+[2025-08-09 05:30:01] --- Video Cleanup Summary ---
+[2025-08-09 05:30:01] Days old criteria: 150 days
+[2025-08-09 05:30:01] Approximate total videos found meeting criteria: 0
+[2025-08-09 05:30:01] Total records successfully deleted from database: 0
+[2025-08-09 05:30:01] Total files (video/poster) successfully deleted: 0
+[2025-08-09 05:30:01] Total files (video/poster) failed to delete (due to permissions, not found, security): 0
+[2025-08-09 05:30:01] All database records processed were successfully deleted.
+[2025-08-09 05:30:01] --- Cleanup script finished ---
+[2025-08-10 05:30:01] --- Starting video cleanup script (Batch Process) ---
+[2025-08-10 05:30:01] Script path: /www/wwwroot/videohosting/dochi.co/batch_video_cleanup.php
+[2025-08-10 05:30:01] Upload directory validated: /www/wwwroot/videohosting/dochi.co/uploads/
+[2025-08-10 05:30:01] Database connection successful.
+[2025-08-10 05:30:01] Query found approximately 0 videos older than 150 days based on updated_at.
+[2025-08-10 05:30:01] No more video chunks found for deletion criteria.
+[2025-08-10 05:30:01] Batch cleanup process completed.
+[2025-08-10 05:30:01] --- Video Cleanup Summary ---
+[2025-08-10 05:30:01] Days old criteria: 150 days
+[2025-08-10 05:30:01] Approximate total videos found meeting criteria: 0
+[2025-08-10 05:30:01] Total records successfully deleted from database: 0
+[2025-08-10 05:30:01] Total files (video/poster) successfully deleted: 0
+[2025-08-10 05:30:01] Total files (video/poster) failed to delete (due to permissions, not found, security): 0
+[2025-08-10 05:30:01] All database records processed were successfully deleted.
+[2025-08-10 05:30:01] --- Cleanup script finished ---
+[2025-08-11 05:30:01] --- Starting video cleanup script (Batch Process) ---
+[2025-08-11 05:30:01] Script path: /www/wwwroot/videohosting/dochi.co/batch_video_cleanup.php
+[2025-08-11 05:30:01] Upload directory validated: /www/wwwroot/videohosting/dochi.co/uploads/
+[2025-08-11 05:30:01] Database connection successful.
+[2025-08-11 05:30:01] Query found approximately 0 videos older than 150 days based on updated_at.
+[2025-08-11 05:30:01] No more video chunks found for deletion criteria.
+[2025-08-11 05:30:01] Batch cleanup process completed.
+[2025-08-11 05:30:01] --- Video Cleanup Summary ---
+[2025-08-11 05:30:01] Days old criteria: 150 days
+[2025-08-11 05:30:01] Approximate total videos found meeting criteria: 0
+[2025-08-11 05:30:01] Total records successfully deleted from database: 0
+[2025-08-11 05:30:01] Total files (video/poster) successfully deleted: 0
+[2025-08-11 05:30:01] Total files (video/poster) failed to delete (due to permissions, not found, security): 0
+[2025-08-11 05:30:01] All database records processed were successfully deleted.
+[2025-08-11 05:30:01] --- Cleanup script finished ---
+[2025-08-12 05:30:01] --- Starting video cleanup script (Batch Process) ---
+[2025-08-12 05:30:01] Script path: /www/wwwroot/videohosting/dochi.co/batch_video_cleanup.php
+[2025-08-12 05:30:01] Upload directory validated: /www/wwwroot/videohosting/dochi.co/uploads/
+[2025-08-12 05:30:01] Database connection successful.
+[2025-08-12 05:30:01] Query found approximately 0 videos older than 150 days based on updated_at.
+[2025-08-12 05:30:01] No more video chunks found for deletion criteria.
+[2025-08-12 05:30:01] Batch cleanup process completed.
+[2025-08-12 05:30:01] --- Video Cleanup Summary ---
+[2025-08-12 05:30:01] Days old criteria: 150 days
+[2025-08-12 05:30:01] Approximate total videos found meeting criteria: 0
+[2025-08-12 05:30:01] Total records successfully deleted from database: 0
+[2025-08-12 05:30:01] Total files (video/poster) successfully deleted: 0
+[2025-08-12 05:30:01] Total files (video/poster) failed to delete (due to permissions, not found, security): 0
+[2025-08-12 05:30:01] All database records processed were successfully deleted.
+[2025-08-12 05:30:01] --- Cleanup script finished ---
+[2025-08-13 05:30:01] --- Starting video cleanup script (Batch Process) ---
+[2025-08-13 05:30:01] Script path: /www/wwwroot/videohosting/dochi.co/batch_video_cleanup.php
+[2025-08-13 05:30:01] Upload directory validated: /www/wwwroot/videohosting/dochi.co/uploads/
+[2025-08-13 05:30:01] Database connection successful.
+[2025-08-13 05:30:01] Query found approximately 0 videos older than 150 days based on updated_at.
+[2025-08-13 05:30:01] No more video chunks found for deletion criteria.
+[2025-08-13 05:30:01] Batch cleanup process completed.
+[2025-08-13 05:30:01] --- Video Cleanup Summary ---
+[2025-08-13 05:30:01] Days old criteria: 150 days
+[2025-08-13 05:30:01] Approximate total videos found meeting criteria: 0
+[2025-08-13 05:30:01] Total records successfully deleted from database: 0
+[2025-08-13 05:30:01] Total files (video/poster) successfully deleted: 0
+[2025-08-13 05:30:01] Total files (video/poster) failed to delete (due to permissions, not found, security): 0
+[2025-08-13 05:30:01] All database records processed were successfully deleted.
+[2025-08-13 05:30:01] --- Cleanup script finished ---

@@ -1,0 +1,321 @@
+:root {
+    --primary-dark: #0a0a0a;
+    --secondary-dark: #1a1a1a;
+    --accent-cyan: #00d4ff;
+    --accent-green: #00ff88;
+    --accent-orange: #ff6b35; /* Dari index.php */
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --border-glow: rgba(0, 212, 255, 0.3);
+    --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #00ff88 50%, #ff6b35 100%); /* Dari index.php, pastikan ini yang dipakai untuk logo/nav-link */
+    --gradient-button: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%); /* Ini khusus tombol download safepage */
+    --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.2);
+    --shadow-intense: 0 0 40px rgba(0, 212, 255, 0.4);
+    /* Variabel tambahan dari index.php jika ada (misal untuk tombol-tombol spesifik) */
+    --gradient-upload-cta: linear-gradient(135deg, #33f98f 0%, #00ff88 50%, #19e767 100%); 
+    --gradient-primary-button: linear-gradient(135deg, #00f7a2 0%, #00ff88 50%, #76b76d 100%);
+}
+
+body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-primary);
+            overflow-x: hidden; /* Tambahan untuk mencegah scroll horizontal */
+        }
+        .tech-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+             /* Copy background lengkap dari index.php jika berbeda, pastikan semua radial-gradient ada */
+            background: radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                        var(--primary-dark);
+        }
+
+        /* Styling untuk HEADER - Ini harus sesuai dengan index.php untuk #menu-toggle dan #mobile-menu */
+        .vibrant-header {
+            background: rgba(10, 10, 10, 0.95);
+            /* backdrop-filter: blur(20px); - Sudah ada di head-v2.css atau tidak diperlukan di sini secara spesifik */
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2); /* Dari index.php */
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5); /* Dari index.php */
+            position: fixed; /* Dari index.php */
+            width: 100%; /* Dari index.php */
+            top: 0; /* Dari index.php */
+            z-index: 50; /* Dari index.php */
+        }
+        .brand-logo { 
+            font-weight: 900; 
+            background: var(--gradient-primary); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5); /* Dari index.php */
+            transition: all 0.3s ease; 
+        }
+        .brand-logo:hover { filter: brightness(1.2); transform: scale(1.05); }
+
+        /* Gaya Khusus MENU TOGGLE dari index.php */
+        #menu-toggle {
+            position: relative;
+            z-index: 1001; /* Pastikan di atas mobile-menu untuk bisa diklik */
+            color: var(--text-secondary); /* Warna default dari index.php (putih abu) */
+            transition: all 0.3s ease;
+        }
+        #menu-toggle:hover {
+            color: var(--accent-cyan); /* Warna hover sesuai aksen */
+            transform: scale(1.1);
+        }
+        /* Rotasi ikon dan warna khusus saat aktif. Ini bisa dikontrol JS */
+        #menu-toggle.text-purple-600 { /* Kelas dari index.php saat aktif */
+            color: #925FFC; /* Warna purple di Tailwind (jika tidak ada di variabel) */
+        }
+        #menu-toggle svg.rotate-90 {
+            transform: rotate(90deg);
+        }
+
+        /* Sembunyikan tombol menu di desktop */
+        @media (min-width: 768px) {
+            #menu-toggle {
+                display: none !important;
+            }
+        }
+
+        /* Gaya Khusus MOBILE MENU dari index.php */
+        #mobile-menu {
+            position: absolute;
+            top: 64px; /* Tinggi header di index.php, sesuaikan jika header Anda berbeda */
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95); /* Background menu, dari index.php */
+            backdrop-filter: blur(20px); /* Efek blur */
+            border: 1px solid rgba(0, 212, 255, 0.2); /* Border menu */
+            z-index: 49; /* Di bawah tombol toggle */
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); /* Shadow menu */
+            transition: all 0.3s ease-in-out; /* Transisi untuk show/hide */
+            opacity: 0; /* Default hidden */
+            transform: translateY(-10px); /* Default hidden (bergeser ke atas sedikit) */
+            pointer-events: none; /* Tidak bisa diklik saat tersembunyi */
+        }
+
+        #mobile-menu.show { /* Kelas yang ditambahkan JS saat menu muncul */
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto; /* Bisa diklik saat muncul */
+        }
+
+        /* Sembunyikan menu mobile di desktop */
+        @media (min-width: 768px) {
+            #mobile-menu {
+                display: none !important;
+            }
+        }
+
+        /* Gaya nav-link untuk desktop dan mobile */
+        .nav-link {
+            position: relative;
+            padding: 12px 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+        .nav-link:hover {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-cyan) !important;
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-2px);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 80%;
+            left: 10%;
+        }
+
+        /* Styling untuk container utama dan card download */
+        main { display: flex; align-items: center; padding-top: 6rem; padding-bottom: 4rem; min-height: calc(100vh - 250px); }
+        .download-card { background: var(--secondary-dark); border: 1px solid var(--border-glow); border-radius: 20px; box-shadow: var(--shadow-intense); padding: 2.5rem; }
+
+        /* Responsivitas Font */
+        .hero-title { 
+            font-size: clamp(2.2rem, 5vw, 4rem); 
+            font-weight: 900; 
+            background: var(--gradient-primary); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            text-align: center; 
+            margin-bottom: 1rem; 
+        }
+        .hero-subtitle { 
+            font-size: clamp(1rem, 2.5vw, 1.25rem); 
+            color: var(--text-secondary); 
+            text-align: center; 
+            margin-bottom: 2.5rem; 
+        }
+
+        /* Styling countdown */
+        .countdown-number { 
+            font-size: clamp(3rem, 10vw, 5rem); 
+            font-weight: 900; 
+            color: var(--accent-green); 
+            line-height: 1; 
+            text-shadow: 0 0 20px rgba(0, 255, 136, 0.4); 
+        }
+        .countdown-label { 
+            font-size: clamp(1rem, 2.5vw, 1.2rem); 
+            color: var(--text-secondary); 
+            margin-top: 0.5rem; 
+        }
+
+        /* Styling tombol aksi */
+        .action-button { 
+            display: inline-block; 
+            padding: 1rem 2.5rem; 
+            font-size: clamp(1rem, 2.5vw, 1.2rem); 
+            font-weight: 700; 
+            color: #000; 
+            background: var(--gradient-button); 
+            border-radius: 50px; 
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3); 
+            transition: all 0.3s ease; 
+            text-decoration: none; 
+            cursor: pointer; 
+        }
+        .action-button:hover { 
+            transform: translateY(-3px) scale(1.05); 
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.5); 
+        }
+
+        /* Wrapper konten dinamis */
+        .dynamic-wrapper { 
+            text-align: center; 
+            min-height: 140px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            flex-direction: column; 
+        }
+
+        /* Info box dan list */
+        .info-box { 
+            background-color: rgba(0, 212, 255, 0.05); 
+            border: 1px solid var(--border-glow); 
+            border-radius: 16px; 
+            padding: 1.5rem; 
+            margin-top: 2.5rem; 
+        }
+        .info-box-title { 
+            font-size: clamp(1.1rem, 3vw, 1.25rem); 
+            font-weight: 700; 
+            text-align: center; 
+            margin-bottom: 1rem; 
+            color: var(--accent-cyan); 
+        }
+        .info-list { list-style-type: none; padding-left: 1.5rem; color: var(--text-secondary); }
+        .info-list li { position: relative; margin-bottom: 0.75rem; text-align: left; }
+        .info-list li::before { content: '✓'; color: var(--accent-green); position: absolute; left: -1.5rem; font-weight: bold; }
+
+        /* Ads Container Responsif (2 Kolom di Mobile, 1 kolom di layar super kecil) */
+        .ads-container { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); /* Default 2 kolom */
+            gap: 1rem; /* Spasi antar iklan */
+            margin-top: 2.5rem; 
+        }
+        /* Penyesuaian untuk layar sangat kecil (misal <480px, agar jadi 1 kolom) */
+        @media (max-width: 480px) { 
+            .ads-container {
+                grid-template-columns: 1fr; /* Jadi 1 kolom */
+                gap: 1.5rem; /* Spasi sedikit lebih besar jika vertikal */
+            }
+        }
+        /* Penyesuaian untuk desktop (768px ke atas) */
+        @media (min-width: 768px) { 
+            .ads-container {
+                grid-template-columns: repeat(2, 1fr); /* Kembali ke 2 kolom */
+                gap: 2rem; /* Spasi lebih besar */
+            }
+        }
+        
+        .ad-card { 
+            background-color: var(--primary-dark); 
+            border-radius: 12px; 
+            border: 1px solid var(--border-glow); 
+            overflow: hidden; 
+            transition: transform 0.3s ease; 
+        }
+        .ad-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: var(--shadow-glow); 
+        }
+        .ad-image { 
+            width: 100%; 
+            height: auto; 
+            display: block; /* Menghilangkan spasi bawah gambar */
+            border-radius: 8px; /* Sudut membulat pada gambar */
+        }
+        
+        /* Kelas utilitas untuk menyembunyikan elemen */
+        .hidden-element { display: none; }
+
+        /* Footer styles from index.php */
+        .neo-footer {
+            background: rgba(10, 10, 10, 0.95);
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 60px 0 30px;
+            margin-top: 120px;
+            position: relative;
+        }
+
+        .neo-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gradient-primary);
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+        
+        .footer-link:hover::after {
+            width: 100%;
+        }

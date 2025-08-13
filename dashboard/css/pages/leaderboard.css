@@ -1,0 +1,116 @@
+/* =================================================================== */
+/* DOCHI.CO - PAGE-SPECIFIC STYLES FOR LEADERBOARD (leaderboard.css)   */
+/* =================================================================== */
+
+/* Kartu untuk filter waktu */
+.filter-card {
+    background: var(--secondary-dark);
+    border: 1px solid var(--border-primary);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(20px);
+}
+
+/* Tabel Leaderboard */
+.leaderboard-table {
+    background: var(--secondary-dark);
+    border: 1px solid var(--border-primary);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+.table-header {
+    background: rgba(0, 212, 255, 0.1);
+    border-bottom: 1px solid var(--border-primary);
+}
+.table-header th {
+    padding: 1rem 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.875rem;
+    text-align: left;
+}
+
+.table-row {
+    border-bottom: 1px solid var(--border-primary);
+    transition: all 0.3s ease;
+}
+.table-row:hover {
+    background: rgba(0, 212, 255, 0.05);
+    transform: perspective(500px) translateZ(10px);
+}
+.table-row:last-child {
+    border-bottom: none;
+}
+
+.table-cell {
+    padding: 1rem 1.5rem;
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+/* Badge untuk peringkat (Rank) */
+.rank-badge {
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+.rank-badge.gold {
+    background: linear-gradient(135deg, #ffd700, #ffed4e);
+    color: #000;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+}
+.rank-badge.silver {
+    background: linear-gradient(135deg, #c0c0c0, #e5e5e5);
+    color: #000;
+    box-shadow: 0 0 20px rgba(192, 192, 192, 0.5);
+}
+.rank-badge.bronze {
+    background: linear-gradient(135deg, #cd7f32, #daa520);
+    color: #000;
+    box-shadow: 0 0 20px rgba(205, 127, 50, 0.5);
+}
+.rank-badge.default {
+    background: rgba(0, 212, 255, 0.2);
+    color: var(--accent-cyan);
+    border: 1px solid var(--border-secondary);
+}
+
+/* Styling di dalam sel tabel */
+.video-title-cell {
+    font-weight: 600;
+    max-width: 350px; /* Batasi lebar agar tidak merusak layout */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.views-count-cell {
+    font-weight: 700;
+    color: var(--accent-green);
+    text-align: center;
+}
+.action-cell {
+    text-align: right;
+}
+
+/* Kondisi saat tabel kosong */
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-secondary);
+}
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: var(--text-secondary);
+}

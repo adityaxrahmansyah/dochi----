@@ -1,0 +1,257 @@
+/* Modern Tech-Inspired Design for Young Males 17-30 */
+        :root {
+            --primary-dark: #0a0a0a;
+            --secondary-dark: #1a1a1a;
+            --accent-cyan: #00d4ff;
+            --accent-green: #00ff88;
+            --accent-orange: #ff6b35;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --border-glow: rgba(0, 212, 255, 0.3);
+            --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #00ff88 50%, #ff6b35 100%); /* Gradient utama yang sudah ada */
+            --gradient-upload-cta: linear-gradient(135deg, #33f98f 0%, #00ff88 50%, #19e767 100%); /* Gradient baru khusus untuk upload-cta */
+            --gradient-primary-button: linear-gradient(135deg, #00f7a2 0%, #00ff88 50%, #76b76d 100%);
+            --gradient-dark: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #2a2a2a 100%);
+            --shadow-glow: 0 0 20px rgba(0, 212, 255, 0.2);
+            --shadow-intense: 0 0 40px rgba(0, 212, 255, 0.4);
+        }
+
+        body {
+            background: var(--primary-dark);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .tech-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                var(--primary-dark);
+        }
+
+        /* Header Styles */
+        .vibrant-header {
+            background: rgba(10, 10, 10, 0.95);
+            /*backdrop-filter: blur(20px);*/
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .brand-logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .brand-logo:hover {
+            filter: brightness(1.2);
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            position: relative;
+            padding: 12px 20px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .nav-link:hover {
+            background: rgba(0, 212, 255, 0.1);
+            color: var(--accent-cyan) !important;
+            box-shadow: var(--shadow-glow);
+            transform: translateY(-2px);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+            transition: width 0.3s ease, left 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+            left: 10%;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: transparent;
+            position: relative;
+            padding-top: 100px; /* Added padding for page content */
+            padding-bottom: 60px; /* Added padding for page content */
+        }
+        
+        /* Custom Styles for TOS page content */
+        .tos-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 40px;
+            background-color: var(--secondary-dark);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            box-shadow: var(--shadow-glow);
+            color: var(--text-secondary);
+        }
+        .tos-container h1 {
+            font-size: 2.5em;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--text-primary);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(0, 212, 255, 0.4);
+        }
+        .tos-container h2 {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+         .tos-container h3 {
+             font-size: 1.5em;
+             font-weight: 700;
+             color: var(--accent-green);
+             margin-bottom: 1rem;
+        }
+        .tos-container p, .tos-container ul li {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+        .tos-container ul {
+            margin-left: 20px;
+            list-style-type: '⚡ ';
+            padding-left: 10px;
+        }
+        .tos-container a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+        .tos-container a:hover {
+            color: var(--accent-green);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+        .highlighted-section {
+            background-color: rgba(255, 107, 53, 0.1);
+            border: 1px solid var(--accent-orange);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+        }
+        .highlighted-section h3 {
+             color: var(--accent-orange);
+        }
+
+        /* Footer */
+        .neo-footer {
+            background: rgba(10, 10, 10, 0.95);
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 60px 0 30px;
+            margin-top: 120px;
+            position: relative;
+        }
+
+        .neo-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gradient-primary);
+        }
+
+        .footer-link {
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .footer-link:hover {
+            color: var(--accent-cyan);
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .footer-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+
+        .footer-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--primary-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-cyan);
+        }
+
+        /* SweetAlert2 Custom Styles */
+        .swal2-popup {
+            background: var(--secondary-dark) !important;
+            color: var(--text-primary) !important;
+            border: 1px solid rgba(0, 212, 255, 0.3) !important;
+            box-shadow: var(--shadow-intense) !important;
+        }
+
+        .swal2-title {
+            color: var(--text-primary) !important;
+        }
+
+        .swal2-styled.swal2-confirm {
+            background: rgb(0 146 86) !important;
+            border: none !important;
+            font-weight: 600 !important;
+        }
+
+        .swal2-styled.swal2-cancel {
+            background: rgba(255, 107, 53, 0.8) !important;
+            border: none !important;
+            font-weight: 600 !important;
+        }

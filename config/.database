@@ -1,0 +1,28 @@
+CREATE TABLE videos (
+    id VARCHAR(8) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL PRIMARY KEY,  -- ID video unik (8 karakter, hex), PRIMARY KEY untuk pencarian cepat
+    filename VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,       -- Nama file video di server
+    original_filename VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL, -- Nama file asli yang diupload
+    upload_date DATETIME NOT NULL,        -- Tanggal dan waktu video diupload
+    title VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,              -- Judul video (bisa null)
+    description MEDIUMTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,                 -- Deskripsi video (bisa null), diubah menjadi `MEDIUMTEXT`
+    duration INT UNSIGNED NULL,           -- Durasi video dalam hari (NULL untuk 'forever', 0 untuk tidak ada durasi)
+    expiration DATETIME NULL,             -- Tanggal dan waktu video akan kedaluwarsa (bisa null)
+    ip_address VARCHAR(45) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,      -- Alamat IP pengunggah (IPv4 atau IPv6)
+    views INT UNSIGNED NOT NULL DEFAULT 0, -- Jumlah tampilan video
+    user_token VARCHAR(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,      -- Token pengguna (untuk identifikasi tanpa login)
+    hashed_ip VARCHAR(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,       -- Hashed IP, untuk analisa tambahan tanpa menyimpan IP asli
+    latitude DECIMAL(10, 8) NULL,         -- Latitude lokasi video (bisa null)
+    longitude DECIMAL(11, 8) NULL,        -- Longitude lokasi video (bisa null)
+    poster VARCHAR(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NULL,            -- Nama file poster video (bisa null)
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, -- Kapan record dibuat
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP -- Kapan record terakhir diupdate
+) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;   -- Tetapkan character set dan collation default untuk tabel
+
+-- Index pada tanggal upload untuk query berdasarkan waktu
+CREATE INDEX idx_upload_date ON videos (upload_date);
+-- Index pada user_token untuk pencarian video oleh user
+CREATE INDEX idx_user_token ON videos (user_token);
+-- Index pada hashed_ip untuk analisa berdasarkan IP groups
+CREATE INDEX idx_hashed_ip ON videos (hashed_ip);
+-- Fulltext index untuk pencarian text judul/deskripsi
+CREATE FULLTEXT INDEX idx_title_description ON videos (title, description);

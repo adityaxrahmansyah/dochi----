@@ -1,0 +1,147 @@
+/* =================================================================== */
+/* KODE TAMBAHAN UNTUK STATS GRID                                      */
+/* =================================================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--secondary-dark);
+    border: 1px solid var(--border-primary);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+    border-color: var(--accent-cyan);
+}
+
+.stat-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--accent-cyan);
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+
+/* =================================================================== */
+/* DOCHI.CO - PAGE-SPECIFIC STYLES FOR WITHDRAW (withdraw.css)         */
+/* =================================================================== */
+
+/* Layout utama: Form di kiri, Info di kanan */
+.withdraw-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+}
+
+/* Kotak informasi di sebelah kanan form */
+.info-box {
+    background-color: rgba(10, 10, 10, 0.7);
+    border: 1px solid var(--border-primary);
+    border-radius: 16px;
+    padding: 1.5rem;
+    height: fit-content; /* Agar tingginya pas dengan konten */
+}
+.info-box h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--accent-cyan);
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-primary);
+    padding-bottom: 0.75rem;
+}
+.info-box ul {
+    list-style: none;
+    padding-left: 0;
+}
+.info-box ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+.info-box ul li i {
+    color: var(--accent-cyan);
+    margin-top: 4px;
+}
+
+/* Tabel Riwayat Penarikan */
+.withdraw-history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.withdraw-history-table th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    border-bottom: 2px solid var(--border-primary);
+}
+.withdraw-history-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-primary);
+    vertical-align: middle;
+}
+.withdraw-history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Badge untuk status penarikan */
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+.status-pending { background-color: rgba(255, 204, 0, 0.1); color: var(--accent-gold); }
+.status-processing { background-color: rgba(0, 212, 255, 0.1); color: var(--accent-cyan); }
+.status-completed { background-color: rgba(0, 255, 136, 0.1); color: var(--accent-green); }
+.status-rejected { background-color: rgba(255, 107, 53, 0.1); color: var(--accent-orange); }
+
+/* Penyesuaian Responsif */
+@media (max-width: 1024px) {
+    .withdraw-layout {
+        grid-template-columns: 1fr;
+    }
+    .info-box {
+        order: -1; /* Pindahkan info box ke atas di mobile */
+    }
+}

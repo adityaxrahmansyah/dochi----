@@ -1,0 +1,115 @@
+/* =================================================================== */
+/* KODE TAMBAHAN UNTUK STATS GRID                                      */
+/* =================================================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--secondary-dark);
+    border: 1px solid var(--border-primary);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+    border-color: var(--accent-cyan);
+}
+
+.stat-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--accent-cyan);
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* =================================================================== */
+/* DOCHI.CO - PAGE-SPECIFIC STYLES FOR AFFILIATE (affiliate.css)       */
+/* =================================================================== */
+
+/* Kotak untuk menampilkan link afiliasi */
+.affiliate-link-box {
+    background-color: var(--primary-dark);
+    border: 1px solid var(--border-secondary);
+    border-radius: 12px;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.affiliate-link-text {
+    padding: 0.5rem 1rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow-x: auto;
+    flex-grow: 1;
+}
+
+/* Tabel Riwayat Afiliasi (mirip dengan withdraw) */
+.affiliate-history-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+.affiliate-history-table th {
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    border-bottom: 2px solid var(--border-primary);
+}
+.affiliate-history-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-primary);
+    vertical-align: middle;
+}
+.affiliate-history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Badge Status Komisi (sedikit berbeda dari withdraw) */
+.commission-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+.status-pending { background-color: rgba(255, 204, 0, 0.1); color: var(--accent-gold); }
+.status-approved { background-color: rgba(0, 212, 255, 0.1); color: var(--accent-cyan); }
+.status-paid { background-color: rgba(0, 255, 136, 0.1); color: var(--accent-green); }
+.status-rejected { background-color: rgba(255, 107, 53, 0.1); color: var(--accent-orange); }

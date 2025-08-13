@@ -1,0 +1,9 @@
+# Blokir akses langsung ke /uploads/ dan izinkan akses ke file di dalamnya
+location ~ ^/uploads/ {
+    if ($uri = /uploads/) {
+        return 403;
+    }
+    allow all;
+    # Default behavior untuk semua permintaan lainnya
+    deny all;
+}
